@@ -3,33 +3,31 @@ package com.example.demo.controller;
 import com.example.demo.entity.Account;
 import com.example.demo.service.AccountService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/accounts")
 @RequiredArgsConstructor
 public class AccountController {
-private final AccountService accountService;
+    private final AccountService accountService;
 
-@GetMapping("/{id}")
-public Account getAccount(@PathVariable String id) {
-    return accountService.getAccountById(id);
-}
+    @PostMapping("/create")
+    public ResponseEntity<Account> createAccount(@RequestBody Account request) {
+        Account account = accountService.createAccount(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(account);
+    }
 
-@GetMapping
-public List<Account> getAllAccounts() {
-    return accountService.getAllAccounts();
-}
+    @GetMapping("/{accountId}")
+    public ResponseEntity<Account> getAccountById(@PathVariable String accountId) {
+        return ResponseEntity.ok(accountService.getAccountById(accountId)
+                .orElseThrow(() -> new RuntimeException("Account not found")));
+    }
+    @PutMapping("/update-balance")
+    public ResponseEntity<Void> updateBalance(@RequestParam String accountId, @RequestParam double amount) {
+        accountService.updateBalance(accountId, amount);
+        return ResponseEntity.ok().build();
+    }
 
-@PostMapping
-public Account createAccount(@RequestBody Account account) {
-    return accountService.createAccount(account);
-}
-
-@PutMapping("/{id}/balance")
-public Account updateBalance(@PathVariable String id, @RequestParam double amount) {
-    return accountService.updateBalance(id, amount);
-}
 }

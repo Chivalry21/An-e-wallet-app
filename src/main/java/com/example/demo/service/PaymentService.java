@@ -1,8 +1,9 @@
 package com.example.demo.service;
 
-import com.example.demo.entity.Payment;
+import com.example.demo.model.PaymentResponse;
+import com.example.demo.model.TransferRequest;
 
 public interface PaymentService {
-    Payment initiatePayment(Payment payment);
-    Payment getPayment(String id);
+    PaymentResponse transfer(TransferRequest request);
+    PaymentResponse getPayment(String paymentId);
 }

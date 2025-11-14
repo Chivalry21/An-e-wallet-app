@@ -11,13 +11,10 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Entity
 public class Payment {
+
     @Id
     private String paymentId;
-    private String paymentType;
+    private String accountId;
     private double amount;
-    private String currency;
-    private String description;
     private String status;
-    private String paymentDate;
-    private String paymentMethod;
 }
