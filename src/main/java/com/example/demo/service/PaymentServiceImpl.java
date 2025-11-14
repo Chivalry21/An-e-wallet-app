@@ -36,7 +36,7 @@ public class PaymentServiceImpl implements PaymentService {
         payment.setStatus("SUCCESS");
 
         paymentRepository.save(payment);
-
+        notificationService.sendNotification("Payment of " + payment.getAmount() + " completed!", account.getAccountId());
         return new PaymentResponse(payment.getPaymentId(), payment.getAmount(), payment.getStatus());
     }
 
@@ -44,7 +44,6 @@ public class PaymentServiceImpl implements PaymentService {
     public PaymentResponse getPayment(String paymentId) {
         Payment payment = paymentRepository.findById(paymentId)
                 .orElseThrow(() -> new RuntimeException("Payment not found"));
-        notificationService.sendNotification("Payment of " + payment.getAmount() + " completed!");
         return new PaymentResponse(payment.getPaymentId(), payment.getAmount(), payment.getStatus());
     }
 }
